@@ -104,6 +104,11 @@ def main():
     print(f"\nEşik={threshold:.5f} (p{args.percentile})")
     print(f"Arıza recall  : {recall*100:.1f}%")
     print(f"Yanlış alarm  : {far*100:.1f}%")
+    labels_path = os.path.join(args.data, "fault_labels.npy")
+    if os.path.exists(labels_path):
+        labels = np.load(labels_path)
+        for ft in np.unique(labels):
+            print(f"  recall {ft:<10}: {np.mean(err_fault[labels == ft] > threshold)*100:.1f}%")
 
     try:
         from sklearn.metrics import roc_auc_score
