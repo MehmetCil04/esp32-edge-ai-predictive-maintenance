@@ -42,7 +42,21 @@ labelled failure data. The model learns normal and treats everything else as sus
 
 ### Results (synthetic data)
 
-<!--RESULTS-->
+The committed int8 model, scored by CI (`edge-sim/evaluate.py`) on fresh synthetic windows
+generated with a different seed from the training data:
+
+| int8 model | 5992 bytes (5.9 KB) |
+|---|---|
+| threshold (z-space MSE, p99 of training normal) | 1.397 |
+| false alarms on normal (2000 windows) | 1.8% |
+| recall, all four faults (2000 windows) | 100% |
+| ROC-AUC | 1.000 |
+| firmware (`esp32_sim`) | RAM 13.8%, flash 27.8% of an ESP32 |
+
+The synthetic faults are well separated from normal, so these numbers show that the pipeline
+works end to end, not that it would hold on a real motor. The false-alarm rate is set by the
+threshold choice (99th percentile of normal error). Retraining is not seeded, and one CI
+retrain reached only 82.6% float recall, so check the per-fault recall after each retrain.
 
 ## Technical highlights
 

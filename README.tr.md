@@ -1,5 +1,9 @@
 # ESP32 Edge AI — Motor Akım Anomali Tespiti (TinyML Kestirimci Bakım)
 
+English: [README.md](README.md). Sonuçlar, Python cihaz ikizi (`edge-sim/`) ve
+[modbus-mqtt-gateway](https://github.com/MehmetCil04/modbus-mqtt-gateway) Grafana demosu
+İngilizce README'de anlatılıyor.
+
 ESP32 üzerinde **TensorFlow Lite Micro** ile çalışan, motor/fan akım sinyalinden
 **anomali (arıza) tespiti** yapan uçtan uca bir TinyML projesi. Bulut veya sunucu yok —
 karar tamamen cihaz üzerinde (**edge inference**) veriliyor.
