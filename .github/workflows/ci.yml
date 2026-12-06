@@ -1,0 +1,56 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r edge-sim/requirements.txt pytest scikit-learn
+      - run: pytest -q
+      - name: Score the committed int8 model on fresh data
+        run: python edge-sim/evaluate.py | tee -a "$GITHUB_STEP_SUMMARY"
+
+  train:
+    # Retrains from scratch to show the pipeline still runs end to end.
+    # The committed model is not replaced.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r ml/requirements.txt
+      - working-directory: ml
+        run: |
+          python synth_data.py
+          python train_autoencoder.py --epochs 30
+          python quantize_export.py --fw /tmp/fw --model-dir /tmp/model
+
+  firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: pio-${{ hashFiles('firmware/platformio.ini') }}
+      - run: pip install platformio
+      - working-directory: firmware
+        run: pio run -e esp32_sim
+
+  edge-sim-image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f edge-sim/Dockerfile -t edge-ai-sim .

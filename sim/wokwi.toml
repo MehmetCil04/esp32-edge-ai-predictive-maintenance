@@ -1,0 +1,11 @@
+# Wokwi (VS Code eklentisi) yapilandirmasi.
+# diagram.json bu dosyayla ayni klasorde aranir (sim/).
+[wokwi]
+version = 1
+firmware = '../firmware/.pio/build/esp32_sim/firmware.bin'
+elf = '../firmware/.pio/build/esp32_sim/firmware.elf'
+
+# Sentetik akim + ariza enjeksiyonu custom chip'i
+[[chip]]
+name = 'current-source'
+binary = 'wokwi-current-chip/chip.wasm'

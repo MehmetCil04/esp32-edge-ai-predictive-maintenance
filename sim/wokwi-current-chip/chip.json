@@ -1,0 +1,13 @@
+{
+  "name": "current-source",
+  "author": "Mehmet Cil",
+  "version": "1.0.0",
+  "description": "Sentetik motor akimi uretir; FAULT pini ile ariza enjeksiyonu (bearing+imbalance+spike). OUT pini ACS712 benzeri 0..3.3V analog cikis.",
+  "pins": [
+    "VCC",
+    "GND",
+    "OUT",
+    "FAULT"
+  ],
+  "controls": []
+}

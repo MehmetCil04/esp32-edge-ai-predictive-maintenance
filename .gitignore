@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+ml/data/
+ml/artifacts/
+ml/artifacts_proxy.npz
+.venv/
+.venv*/
+.pytest_cache/
+venv/
+
+# PlatformIO
+firmware/.pio/
+firmware/.vscode/
+
+# Wokwi build output
+sim/wokwi-current-chip/chip.wasm
+
+# OS
+.DS_Store
+Thumbs.db
