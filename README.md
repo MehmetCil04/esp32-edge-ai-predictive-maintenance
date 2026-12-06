@@ -12,6 +12,11 @@ decision**. A Python twin of the device plugs into the gateway's Docker stack, s
 
 Türkçe: [README.tr.md](README.tr.md)
 
+![Grafana: edge-AI anomaly score next to the gateway telemetry](docs/grafana-edge-ai.png)
+*The bottom row is this project: the int8 model's score (log scale) against the red threshold
+while the device twin cycles through overload, imbalance, spikes and bearing faults. The top
+rows are the Modbus telemetry from the gateway.*
+
 > **Honest scope.** The model is trained on **synthetic** motor current (`ml/synth_data.py`)
 > with four injected fault types. It shows the full TinyML path (DSP features → training →
 > int8 quantization → on-device inference → telemetry), not a validated product.
