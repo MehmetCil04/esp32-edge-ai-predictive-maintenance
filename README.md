@@ -70,7 +70,7 @@ retrain reached only 82.6% float recall, so check the per-fault recall after eac
 | **Edge ML** | TensorFlow Lite Micro, full-integer int8 quantization |
 | **Model** | Unsupervised autoencoder 8→16→8→3→8→16→8, reconstruction error as score |
 | **DSP** | Hann-windowed **single-bin DFT** (Goertzel-style) at six harmonics, no FFT library |
-| **One code path** | The same firmware runs on a real ESP32 and in Wokwi |
+| **One code path** | One firmware source for a real ESP32 and for Wokwi; so far it has only been run in Wokwi, not on a physical board |
 | **Simulation** | Wokwi **custom chip** written in C and compiled to WebAssembly, with a FAULT button |
 | **Consistency** | Feature extraction is identical in Python (`ml/`) and C (`firmware/`) |
 | **Device twin** | `edge-sim/` runs the same int8 `.tflite` with the same quantization steps as `inference.cpp` and publishes to MQTT |

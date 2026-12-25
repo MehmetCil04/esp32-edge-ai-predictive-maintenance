@@ -45,7 +45,7 @@ Autoencoder denetimsiz (unsupervised) çalışır — sadece normali öğrenir, 
 | **Edge ML** | TensorFlow Lite Micro, int8 full-integer quantization |
 | **Model** | Denetimsiz autoencoder (8→16→8→3→8→16→8), rekonstrüksiyon hatası skoru |
 | **DSP / Özellik** | Hann pencereli **tek-bin DFT** (Goertzel benzeri) — FFT kütüphanesi gerekmez |
-| **Hibrit** | Aynı firmware hem gerçek ESP32'de hem Wokwi'de çalışır (tek kod yolu) |
+| **Hibrit** | Gerçek ESP32 ve Wokwi için tek firmware kodu; şimdiye kadar yalnız Wokwi'de çalıştırıldı, fiziksel kartta denenmedi |
 | **Simülasyon** | C ile yazılıp WASM'a derlenen Wokwi **custom chip** ile arıza enjeksiyonu |
 | **Tutarlılık** | Özellik çıkarımı Python (`ml/`) ve C (`firmware/`) tarafında **birebir aynı** |
 
